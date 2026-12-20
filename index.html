@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f8">
+  <meta name="description" content="The professional profile of Srivalli Potta, Software Engineer focused on AI and backend development.">
+  <title>Srivalli Potta — Software Engineer</title>
+  <script>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem("avefold-profile-theme");
+        const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : preferredTheme;
+      } catch {
+        // The page still works when browser storage is unavailable.
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f7f8;
+      --surface: #ffffff;
+      --surface-soft: #f1f6f6;
+      --text: #182528;
+      --muted: #627276;
+      --line: #e4ebec;
+      --accent: #087e80;
+      --accent-strong: #06696b;
+      --accent-soft: #e2f3f1;
+      --visual: #eaf2f1;
+      --shadow: 0 22px 70px rgba(25, 53, 57, .09);
+      --focus: #18a8a8;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101719;
+      --surface: #192326;
+      --surface-soft: #202c2f;
+      --text: #edf4f3;
+      --muted: #a4b3b5;
+      --line: #2b393c;
+      --accent: #67d1c5;
+      --accent-strong: #8ae1d6;
+      --accent-soft: #203c3a;
+      --visual: #202f31;
+      --shadow: 0 22px 70px rgba(0, 0, 0, .25);
+      --focus: #8ae1d6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 36px 22px;
+      background:
+        radial-gradient(ellipse at 12% 10%, rgba(8, 126, 128, .07), transparent 34%),
+        var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    button { font: inherit; }
+
+    .page { width: min(100%, 980px); }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 4px 18px;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .wordmark-mark {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--accent);
+      font-size: .78rem;
+      letter-spacing: -.04em;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 42px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: .82rem;
+      font-weight: 650;
+      transition: border-color .2s ease, transform .2s ease, background-color .25s ease;
+    }
+
+    .theme-toggle:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .theme-toggle svg { width: 17px; height: 17px; color: var(--accent); }
+    .theme-toggle .sun-icon { display: none; }
+    html[data-theme="dark"] .theme-toggle .moon-icon { display: none; }
+    html[data-theme="dark"] .theme-toggle .sun-icon { display: block; }
+
+    .profile-card {
+      display: grid;
+      grid-template-columns: minmax(280px, .88fr) minmax(0, 1.12fr);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      animation: card-arrive .65s cubic-bezier(.2, .75, .25, 1) both;
+      transition: background-color .25s ease, border-color .25s ease;
+    }
+
+    .visual-panel {
+      position: relative;
+      display: flex;
+      min-height: 515px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 48px 32px;
+      background: var(--visual);
+      transition: background-color .25s ease;
+    }
+
+    .visual-panel::before,
+    .visual-panel::after {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border: 1px solid color-mix(in srgb, var(--accent) 19%, transparent);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .visual-panel::before { top: -106px; left: -95px; }
+    .visual-panel::after { right: -125px; bottom: -100px; width: 285px; height: 285px; }
+
+    .portrait-wrap {
+      position: relative;
+      display: grid;
+      width: min(100%, 276px);
+      aspect-ratio: 1;
+      place-items: center;
+      margin: 0 0 30px;
+      border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--surface) 63%, transparent);
+      animation: float-in 1s ease .15s both;
+    }
+
+    .portrait-wrap::before,
+    .portrait-wrap::after {
+      position: absolute;
+      border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .portrait-wrap::before { inset: 16px; }
+    .portrait-wrap::after { inset: 32px; }
+
+    .portrait {
+      z-index: 1;
+      display: grid;
+      width: 58%;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #159b96, #086d75);
+      box-shadow: 0 16px 34px rgba(8, 109, 117, .22);
+      color: #f4fffd;
+      font-size: clamp(3rem, 7vw, 4.5rem);
+      font-weight: 680;
+      letter-spacing: -.09em;
+      padding-right: .08em;
+    }
+
+    .orbit-dot {
+      position: absolute;
+      z-index: 2;
+      width: 12px;
+      height: 12px;
+      border: 3px solid var(--visual);
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .orbit-dot.one { top: 32px; right: 48px; }
+    .orbit-dot.two { bottom: 41px; left: 36px; width: 9px; height: 9px; }
+
+    .visual-name {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -.035em;
+    }
+
+    .visual-caption {
+      position: relative;
+      z-index: 1;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .details-panel { display: flex; flex-direction: column; justify-content: center; padding: 58px 58px 50px; }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 15px;
+      color: var(--accent-strong);
+      font-size: .75rem;
+      font-weight: 760;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before { width: 22px; height: 1px; background: currentColor; content: ""; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.15rem, 4.5vw, 3.35rem);
+      font-weight: 720;
+      letter-spacing: -.065em;
+      line-height: 1.04;
+    }
+
+    .role { margin: 14px 0 0; color: var(--muted); font-size: 1rem; font-weight: 570; letter-spacing: -.015em; }
+
+    .intro {
+      max-width: 440px;
+      margin: 27px 0 0;
+      color: var(--muted);
+      font-size: .96rem;
+      line-height: 1.75;
+    }
+
+    .section-label {
+      margin: 31px 0 13px;
+      color: var(--text);
+      font-size: .76rem;
+      font-weight: 760;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    .skill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 37px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: .82rem;
+      font-weight: 650;
+      transition: transform .2s ease, border-color .2s ease, background-color .25s ease;
+    }
+
+    .skill:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 48%, var(--line)); }
+    .skill::before { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); content: ""; }
+
+    .contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 34px;
+      padding-top: 23px;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-label { display: block; margin-bottom: 5px; color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .email { color: var(--text); font-size: .87rem; font-weight: 620; text-decoration: none; overflow-wrap: anywhere; }
+    .email:hover { color: var(--accent-strong); }
+
+    .copy-button {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 43px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      font-size: .8rem;
+      font-weight: 700;
+      transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+
+    html[data-theme="dark"] .copy-button { color: #102321; }
+    .copy-button:hover { transform: translateY(-1px); background: var(--accent-strong); box-shadow: 0 7px 18px color-mix(in srgb, var(--accent) 23%, transparent); }
+    .copy-button:active { transform: translateY(0); }
+    .copy-button svg { width: 16px; height: 16px; }
+
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+    .toast {
+      position: fixed;
+      z-index: 5;
+      right: 22px;
+      bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 44px);
+      padding: 13px 17px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      color: var(--text);
+      font-size: .86rem;
+      font-weight: 650;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity .22s ease, transform .22s ease, background-color .25s ease;
+    }
+
+    .toast.visible { opacity: 1; transform: translateY(0); }
+    .toast::before { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: var(--accent); content: ""; }
+    .toast.error::before { background: #d56b5f; }
+
+    @keyframes card-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes float-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+
+    @media (max-width: 760px) {
+      body { padding: 24px 17px; }
+      .profile-card { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+      .visual-panel { min-height: 460px; padding: 34px 22px; }
+      .portrait-wrap { width: min(100%, 220px); }
+      .details-panel { padding: 42px 34px; }
+      .contact { align-items: flex-start; flex-direction: column; }
+      .copy-button { width: 100%; }
+    }
+
+    @media (max-width: 560px) {
+      body { display: block; padding: 16px 13px 28px; }
+      .page { margin: 0 auto; }
+      .topbar { margin: 0 2px 13px; }
+      .wordmark { gap: 8px; font-size: .67rem; letter-spacing: .1em; }
+      .wordmark-mark { width: 29px; height: 29px; }
+      .theme-toggle { min-height: 38px; gap: 7px; padding: 0 11px; font-size: .75rem; }
+      .profile-card { grid-template-columns: 1fr; border-radius: 23px; }
+      .visual-panel { min-height: 0; padding: 30px 22px 26px; }
+      .portrait-wrap { width: 166px; margin-bottom: 18px; }
+      .portrait { font-size: 3rem; }
+      .visual-name { font-size: 1.08rem; }
+      .visual-caption { margin-top: 5px; font-size: .79rem; }
+      .details-panel { padding: 32px 24px 25px; }
+      .eyebrow { margin-bottom: 12px; font-size: .68rem; }
+      h1 { font-size: clamp(2.1rem, 11vw, 2.8rem); }
+      .role { margin-top: 11px; font-size: .9rem; line-height: 1.5; }
+      .intro { margin-top: 20px; font-size: .9rem; line-height: 1.7; }
+      .section-label { margin-top: 24px; }
+      .contact { margin-top: 27px; padding-top: 19px; }
+      .toast { right: 13px; bottom: 13px; max-width: calc(100vw - 26px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="wordmark" aria-label="Personal profile">
+        <span class="wordmark-mark" aria-hidden="true">SP</span>
+        <span>Personal profile</span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <span id="theme-label">Dark mode</span>
+      </button>
+    </header>
+
+    <article class="profile-card" aria-labelledby="profile-name">
+      <section class="visual-panel" aria-label="Profile identity">
+        <div class="portrait-wrap" aria-hidden="true">
+          <span class="orbit-dot one"></span>
+          <span class="orbit-dot two"></span>
+          <div class="portrait">SP</div>
+        </div>
+        <h2 class="visual-name">Srivalli Potta</h2>
+        <p class="visual-caption">Software Engineer</p>
+      </section>
+
+      <section class="details-panel">
+        <p class="eyebrow">Hello, I’m</p>
+        <h1 id="profile-name">Srivalli<br>Potta<span aria-hidden="true">.</span></h1>
+        <p class="role">Software Engineer <span aria-hidden="true">|</span> AI &amp; Backend Developer</p>
+        <p class="intro">I build thoughtful software with a focus on reliable backend systems and practical AI. I enjoy turning complex problems into clear, useful experiences.</p>
+
+        <h2 class="section-label">Technical skills</h2>
+        <div class="skills" aria-label="Technical skills">
+          <span class="skill">Python</span>
+          <span class="skill">React</span>
+          <span class="skill">FastAPI</span>
+        </div>
+
+        <div class="contact">
+          <div>
+            <span class="contact-label">Get in touch</span>
+            <!-- Replace this example address with your preferred contact email. -->
+            <a class="email" id="profile-email">srivalli.potta@example.com</a>
+          </div>
+          <button class="copy-button" id="copy-email" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+            <span>Copy email</span>
+          </button>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeLabel = document.getElementById("theme-label");
+      const copyButton = document.getElementById("copy-email");
+      const emailLink = document.getElementById("profile-email");
+      const toast = document.getElementById("toast");
+      let toastTimer;
+      emailLink.href = `mailto:${emailLink.textContent.trim()}`;
+
+      function updateThemeControl() {
+        const isDark = root.dataset.theme === "dark";
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+        themeLabel.textContent = `${isDark ? "Light" : "Dark"} mode`;
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = nextTheme;
+        updateThemeControl();
+        try {
+          localStorage.setItem("avefold-profile-theme", nextTheme);
+        } catch {
+          // The current page session still keeps the selected theme.
+        }
+      });
+
+      function showToast(message, isError = false) {
+        window.clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.toggle("error", isError);
+        toast.classList.add("visible");
+        toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2600);
+      }
+
+      function copyWithFallback(value) {
+        const field = document.createElement("textarea");
+        field.value = value;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.append(field);
+        field.select();
+        field.setSelectionRange(0, field.value.length);
+        let copied = false;
+        try {
+          copied = document.execCommand("copy");
+        } finally {
+          field.remove();
+        }
+        if (!copied) throw new Error("Clipboard copy failed");
+      }
+
+      copyButton.addEventListener("click", async () => {
+        const email = emailLink.textContent.trim();
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(email);
+            } catch {
+              copyWithFallback(email);
+            }
+          } else {
+            copyWithFallback(email);
+          }
+          showToast("Email copied to clipboard");
+        } catch {
+          showToast("Could not copy email. Please select it to copy.", true);
+        }
+      });
+
+      updateThemeControl();
+    })();
+  </script>
+</body>
+</html>
